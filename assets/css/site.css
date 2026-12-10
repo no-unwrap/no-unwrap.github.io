@@ -17,20 +17,23 @@
 }
 
 :root {
-  --accent: #a4431b;
-  --accent-light: #c65a26;
-  --accent-dark: #8a3714;
-  --text: #1f1a17;
-  --text-secondary: #5c534c;
-  --bg: #f3e9d8;
-  --bg-alt: #ebdfcb;
-  --border: #dccfba;
+  /* JSOC Rust: shared with nix-config/config/jsoc-rust.json. */
+  color-scheme: dark;
+  --accent: #D68C63;
+  --accent-light: #CCB883;
+  --accent-hover: #E0DDCF;
+  --text: #A0B18A;
+  --text-secondary: #C2C3AD;
+  --heading: #E0DDCF;
+  --bg: #242622;
+  --bg-alt: #292C24;
+  --border: #47513E;
+  --selection: #35412E;
   --max-width: 780px;
   --font-display: "Space Grotesk", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
-  --hero-bg: #0b0b0b;
-  --hero-text: #f3e9d8;
-  --hero-text-secondary: rgba(243, 233, 216, 0.8);
-  --hero-accent: #e8763f;
+  --hero-bg: #242622;
+  --hero-text: #E0DDCF;
+  --hero-accent: #D68C63;
 }
 
 html {
@@ -52,10 +55,12 @@ a {
 }
 
 ::selection {
-  background: rgba(198, 90, 38, 0.24);
+  background: var(--selection);
+  color: var(--heading);
 }
 
 a:hover {
+  color: var(--accent-hover);
   text-decoration: underline;
 }
 
@@ -166,8 +171,8 @@ nav {
   object-position: center;
 }
 
-/* Frosted-glass panel: blurs and lightly darkens only the patch of
-   banner behind the text, framed with a thin rust edge. */
+/* Preserve the original banner-and-emblem layout, with a quiet panel
+   behind the copy so the detailed artwork does not reduce legibility. */
 .hero-inner {
   /* The 24px side padding matches the nav and main column so edges align. */
   position: relative;
@@ -184,14 +189,18 @@ nav {
   flex-shrink: 0;
   width: 120px;
   height: 120px;
-  border-radius: 50%;
+  border-radius: 12px;
   border: 3px solid var(--hero-bg);
-  box-shadow: 0 0 0 1px rgba(232, 118, 63, 0.55), 0 8px 24px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 0 0 1px var(--border), 0 8px 24px rgba(0, 0, 0, 0.6);
   background: var(--hero-bg);
 }
 
 .hero-text {
-  padding-top: 0;
+  min-width: 0;
+  padding: 20px 24px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(36, 38, 34, 0.94);
 }
 
 .hero-text h1 {
@@ -231,9 +240,7 @@ nav {
   color: var(--hero-text);
   border: 1px solid var(--hero-accent);
   border-radius: 4px;
-  background: rgba(11, 11, 11, 0.35);
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
+  background: var(--hero-bg);
   transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
 
@@ -282,7 +289,27 @@ h3 {
   font-weight: 600;
   margin-top: 24px;
   margin-bottom: 10px;
-  color: var(--text);
+  color: var(--heading);
+}
+
+strong {
+  color: var(--heading);
+}
+
+main p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tech-list {
+  margin: 0 0 20px;
+  list-style: none;
+  border-left: 2px solid var(--border);
+  padding-left: 16px;
+}
+
+.tech-list li {
+  margin-bottom: 8px;
 }
 
 p {
@@ -379,7 +406,7 @@ li {
 }
 
 .document-download:hover {
-  background: var(--accent-dark);
+  background: var(--accent-light);
   text-decoration: none;
   color: var(--bg);
 }
@@ -464,6 +491,11 @@ footer a:hover {
 
   .hero-text h1 {
     font-size: 1.6rem;
+  }
+
+  .hero-text {
+    width: 100%;
+    padding: 18px;
   }
 
   .timeline-item {
