@@ -303,13 +303,49 @@ main p a {
 
 .tech-list {
   margin: 0 0 20px;
-  list-style: none;
   border-left: 2px solid var(--border);
   padding-left: 16px;
 }
 
+.tech-list > div {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 4px 16px;
+  margin-bottom: 12px;
+}
+
+.tech-list dt {
+  color: var(--heading);
+  font-weight: 600;
+}
+
+.tech-list dd {
+  min-width: 0;
+}
+
+.tech-list ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  list-style: none;
+}
+
 .tech-list li {
-  margin-bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.tech-list li::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  flex-shrink: 0;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 p {
@@ -501,6 +537,11 @@ footer a:hover {
   .timeline-item {
     flex-direction: column;
     gap: 4px;
+  }
+
+  .tech-list > div {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 16px;
   }
 
   .year {
