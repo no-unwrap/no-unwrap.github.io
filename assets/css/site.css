@@ -441,6 +441,20 @@ li {
   white-space: normal;
 }
 
+.awards-list {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.awards-list li {
+  align-items: flex-start;
+}
+
+.awards-list li::before {
+  margin-top: 0.7em;
+}
+
 /* ─── Document Downloads ─── */
 .document-links {
   display: flex;
