@@ -38,7 +38,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 70px;
+  scroll-padding-top: 100px;
 }
 
 body {
@@ -111,9 +111,12 @@ nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 24px;
 }
 
 .nav-name {
+  flex-shrink: 0;
+  max-width: 10rem;
   font-weight: 700;
   font-size: 1.05rem;
   color: var(--text);
@@ -323,7 +326,8 @@ main p a {
   min-width: 0;
 }
 
-.tech-list ul {
+.tech-list ul,
+.detail-list {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 16px;
@@ -331,14 +335,16 @@ main p a {
   list-style: none;
 }
 
-.tech-list li {
+.tech-list li,
+.detail-list li {
   display: inline-flex;
   align-items: center;
   white-space: nowrap;
   margin: 0;
 }
 
-.tech-list li::before {
+.tech-list li::before,
+.detail-list li::before {
   content: "";
   width: 4px;
   height: 4px;
@@ -408,6 +414,10 @@ li {
   border-bottom: none;
 }
 
+.timeline-item > div {
+  min-width: 0;
+}
+
 .year {
   min-width: 120px;
   font-size: 0.9rem;
@@ -420,6 +430,15 @@ li {
 .detail {
   font-size: 0.9rem;
   color: var(--text-secondary);
+}
+
+.detail-list {
+  margin-top: 4px;
+}
+
+.detail-list li {
+  max-width: 100%;
+  white-space: normal;
 }
 
 /* ─── Document Downloads ─── */
@@ -501,10 +520,6 @@ footer a:hover {
   .nav-inner {
     gap: 16px;
     padding: 10px 0 10px 16px;
-  }
-
-  .nav-name {
-    flex-shrink: 0;
   }
 
   .nav-links {
