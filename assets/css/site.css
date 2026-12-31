@@ -17,7 +17,7 @@
 }
 
 :root {
-  /* JSOC Rust: shared with nix-config/config/jsoc-rust.json. */
+  /* no-unwrap palette. */
   color-scheme: dark;
   --accent: #D68C63;
   --accent-light: #CCB883;
