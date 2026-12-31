@@ -1,6 +1,35 @@
-.DS_Store
+# Local-only material and nested repositories
+/local/
+
+# Static site build outputs
+public/
+_site/
+dist/
+build/
+.hugo_build.lock
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+
+# Node and tooling caches
+node_modules/
+.cache/
+.parcel-cache/
+
+# Editor backups, swap files, and locks
+*~
+\#*#
+.#*
 *.swp
 *.swo
-*~
+.DS_Store
 .vscode/
 .idea/
+
+# Local environment
+.env
+
+# Nix development environment
+.direnv/
+result
+result-*
